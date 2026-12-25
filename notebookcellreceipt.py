@@ -13,14 +13,27 @@ def digest(x):
 def export(path, ids, out):
     path = Path(path)
     out = Path(out)
-    if not ids or len(set(ids)) != len(ids):
+    if (
+        not isinstance(ids, (tuple, list))
+        or not ids
+        or not all(isinstance(cell_id, str) and cell_id for cell_id in ids)
+        or len(set(ids)) != len(ids)
+    ):
         raise ValueError("unique requested IDs")
-    raw = path.read_bytes()
+    with path.open("rb") as source:
+        raw = source.read(20_000_001)
     if len(raw) > 20_000_000:
         raise ValueError("notebook size")
-    document = json.loads(raw)
-    if document.get("nbformat") != 4 or any(
-        not isinstance(c.get("id"), str) for c in document.get("cells", [])
+    document = _read_json(raw.decode("utf8"))
+    if (
+        not isinstance(document, dict)
+        or type(document.get("nbformat")) is not int
+        or document["nbformat"] != 4
+        or not isinstance(document.get("cells"), list)
+        or any(
+            not isinstance(c, dict) or not isinstance(c.get("id"), str) or not c["id"]
+            for c in document["cells"]
+        )
     ):
         raise ValueError("explicit v4 IDs required")
     seen = [c["id"] for c in document["cells"]]
@@ -56,16 +69,63 @@ def export(path, ids, out):
     return receipt
 
 
+def _unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def _finite_number(token):
+    import math
+
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("nonfinite JSON number")
+    return value
+
+
+def _read_json(text):
+    import json
+
+    return json.loads(
+        text,
+        object_pairs_hook=_unique_object,
+        parse_constant=_finite_number,
+        parse_float=_finite_number,
+    )
+
+
 def main(argv=None):
-    a = argparse.ArgumentParser()
+    a = argparse.ArgumentParser(
+        description="Export explicitly selected notebook code cells with source and stable provenance."
+    )
+    a.add_argument("--version", action="version", version="notebookcellreceipt 0.1.0")
     a.add_argument("notebook", type=Path)
     a.add_argument("--cell-id", action="append", required=True)
     a.add_argument("--out", type=Path, required=True)
+    output = a.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="Print full JSON (default)")
+    output.add_argument("--summary", action="store_true", help="Print only a one-line summary")
     ns = a.parse_args(argv)
     try:
-        print(json.dumps(export(ns.notebook, ns.cell_id, ns.out), indent=2))
+        receipt = export(ns.notebook, ns.cell_id, ns.out)
+        if ns.summary:
+            print("exported code cells", len(receipt["cells"]))
+        else:
+            print(json.dumps(receipt, indent=2))
         return 0
-    except (ValueError, OSError, nbformat.ValidationError) as e:
+    except (
+        ValueError,
+        OSError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        RecursionError,
+        nbformat.ValidationError,
+    ) as e:
         print("input error:", e)
         return 2
 

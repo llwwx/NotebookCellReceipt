@@ -1,0 +1,16 @@
+{
+  "description": "Installed CLI reads actual nbformat notebook and exports source",
+  "details": {
+    "version": 1,
+    "notebook_sha256": "e6bef1fa59cacb76ae511abdb87a2c9d52af1610e3a8c605aa8c1d6435c4990f",
+    "cells": [
+      {
+        "id": "demo",
+        "ordinal": 0,
+        "execution_count": 1,
+        "path": "cell-0000.py",
+        "sha256": "a3e6b763dbbb80ddb40dcbf00eeb1e6a1add4b90a0c7c2c75ad7387a06f63610"
+      }
+    ]
+  }
+}

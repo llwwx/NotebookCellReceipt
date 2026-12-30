@@ -1,18 +1,14 @@
-<p align="center">
-  <img src="assets/banner.zh-CN.svg" alt="NotebookCellReceipt · 笔记本  /  来源记录" width="960">
-</p>
-
 <h1 align="center">NotebookCellReceipt</h1>
 
-<p align="center"><strong>只导出选中的代码单元，保留来源记录。</strong></p>
+<p align="center"><strong>按 ID 导出单元，无需运行笔记本就可以复核源码。</strong></p>
 
-<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.11+ · 运行依赖 1 · 版本 0.1.0 · Ruff 0.17.8 · 许可 0BSD" width="535"></p>
+<p align="center"><img src="assets/banner.zh-CN.svg" alt="demo 单元里的两行代码导出为 cell-0000.py。" width="960"></p>
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="examples/">示例</a> · <a href="tests/">测试</a></p>
 
-[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.11+ · 运行依赖 1 · 版本 0.1.0 · Ruff 0.17.8 · 许可 0BSD" width="531"></p>
 
-**一分钟复核，需安装 `nbformat`** · 导出[示例笔记本](examples/demo.ipynb)里的 `demo` 单元，再对照清单和当前笔记本检查交付脚本。
+**一分钟复核，需安装 `nbformat`** · 从[示例笔记本](examples/demo.ipynb)导出 `demo` 单元，再用第二条命令对照清单和当前笔记本复核脚本。
 
 ```bash
 python notebookcellreceipt.py examples/demo.ipynb --cell-id demo --out handoff --summary
@@ -26,6 +22,8 @@ PASS  cells=1  notebook_changed=False  issues=0
 
 验证为只读操作，不执行单元。请保留可信来源的清单。即使导出的源码相同，笔记本其他部分发生变化也会使核验失败。
 
+[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+
 ## 为什么使用 NotebookCellReceipt
 
 示例笔记本有一个 ID 为 `demo` 的代码单元。导出后得到 `cell-0000.py` 和一份清单，记录源码字节与原笔记本、单元 ID、执行次数的对应关系。
@@ -34,7 +32,7 @@ PASS  cells=1  notebook_changed=False  issues=0
 - 笔记本输出含隐私信息，不适合随代码一起交付。
 - 单独复制的代码片段无法追溯到原笔记本。
 
-![按标识选取代码，保留原始位置](assets/concept.zh-CN.svg)
+![原始位置为 0，执行次数为 1。笔记本和脚本分别记录摘要。](assets/concept.zh-CN.svg)
 
 ## 快速开始
 
@@ -47,7 +45,7 @@ python -m pip install .
 notebookcellreceipt examples/demo.ipynb --cell-id demo --out exported --summary
 ```
 
-![实测命令行输出与退出码 · NotebookCellReceipt](assets/demo.zh-CN.svg)
+![交付脚本核验通过，找不到指定单元时返回 2。](assets/demo.zh-CN.svg)
 
 原始示例见[集成记录](examples/integration-receipt.json)。
 

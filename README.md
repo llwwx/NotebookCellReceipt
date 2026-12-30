@@ -1,18 +1,14 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="NotebookCellReceipt · Notebooks  /  Provenance" width="960">
-</p>
-
 <h1 align="center">NotebookCellReceipt</h1>
 
-<p align="center"><strong>Export selected code cells without their outputs.</strong></p>
+<p align="center"><strong>Export a cell by ID, then verify its source without running the notebook.</strong></p>
 
-<p align="center"><img src="assets/badges.svg" alt="Python 3.11+ · Dependencies 1 · Version 0.1.0 · Ruff 0.17.8 · License 0BSD" width="627"></p>
+<p align="center"><img src="assets/banner.svg" alt="The two lines in the demo cell become cell-0000.py." width="960"></p>
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
 
-[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+<p align="center"><img src="assets/badges.svg" alt="Python 3.11+ · Dependencies 1 · Version 0.1.0 · Ruff 0.17.8 · License 0BSD" width="635"></p>
 
-**One minute with `nbformat` installed** · Hand off the `demo` cell from [this notebook](examples/demo.ipynb), then check the script against the saved receipt and current notebook.
+**One minute with `nbformat` installed** · Export `demo` from [this notebook](examples/demo.ipynb). The second command compares the script with the saved receipt and the current notebook.
 
 ```bash
 python notebookcellreceipt.py examples/demo.ipynb --cell-id demo --out handoff --summary
@@ -26,6 +22,8 @@ PASS  cells=1  notebook_changed=False  issues=0
 
 Verification is read-only and never executes a cell. Keep the manifest from a trusted source. A changed notebook can fail even if the exported cell is identical.
 
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+
 ## Why NotebookCellReceipt?
 
 The example notebook has a code cell named `demo`. Export it and you get `cell-0000.py` plus a manifest linking those bytes to the original notebook, cell ID and execution count.
@@ -34,7 +32,7 @@ The example notebook has a code cell named `demo`. Export it and you get `cell-0
 - A notebook contains private outputs that should stay out of a code handoff.
 - A copied snippet no longer identifies its source notebook.
 
-![Select code by ID and keep its original position](assets/concept.svg)
+![Ordinal 0 and execution count 1 accompany separate digests for the notebook and script.](assets/concept.svg)
 
 ## Quick start
 
@@ -47,7 +45,7 @@ python -m pip install .
 notebookcellreceipt examples/demo.ipynb --cell-id demo --out exported --summary
 ```
 
-![Recorded CLI output and exit codes for NotebookCellReceipt](assets/demo.svg)
+![The handoff passes verification. A missing cell ID exits 2.](assets/demo.svg)
 
 See the [integration receipt](examples/integration-receipt.json) for the original example.
 

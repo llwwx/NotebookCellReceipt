@@ -1,27 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title desc">
-<title id="title">NotebookCellReceipt · 终端记录</title>
-<desc id="desc">notebookcellreceipt examples/demo.ipynb --cell-id demo --out exported --summary · 0 / notebookcellreceipt examples/demo.ipynb --cell-id absent --out other · 2</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#67d6ce" stop-opacity=".11"/><stop offset="1" stop-color="#67d6ce" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="364" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="364" rx="18" fill="url(#a)" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="title desc">
+<title id="title">导出、核验并检查不存在的单元 ID</title>
+<desc id="desc">导出、核验并检查不存在的单元 ID</desc>
+<defs>
+</defs>
 <g xml:space="preserve">
-<rect x="19" y="18" width="922" height="328" rx="13" fill="#080f1b" stroke="#28425e"/>
-<circle cx="44" cy="42" r="5" fill="#ee9577"/>
-<circle cx="63" cy="42" r="5" fill="#eabe71"/>
-<circle cx="82" cy="42" r="5" fill="#6dc8b6"/>
-<text x="106" y="48" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="16" font-weight="620">NotebookCellReceipt</text>
-<text x="912" y="48" text-anchor="end" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="600">本地示例  /  命令行</text>
-<path d="M20 66h920" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="43" y="99" text-anchor="start" fill="#67d6ce" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700">$</text>
-<text x="67" y="99" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17.2" font-weight="600">notebookcellreceipt examples/demo.ipynb --cell-id demo --out exported --summary</text>
-<text x="67" y="135" text-anchor="start" fill="#68e9c0" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="550">exported code cells 1</text>
-<text x="67" y="169" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="520">退出码 0</text>
-<text x="911" y="169" text-anchor="end" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="16" font-weight="540">导出目标单元</text>
-<path d="M42 194h869" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="43" y="229" text-anchor="start" fill="#67d6ce" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700">$</text>
-<text x="67" y="229" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" font-weight="600">notebookcellreceipt examples/demo.ipynb --cell-id absent --out other</text>
-<text x="67" y="265" text-anchor="start" fill="#ffae86" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="550">input error: unknown cell ID</text>
-<text x="67" y="299" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="520">退出码 2</text>
-<text x="911" y="299" text-anchor="end" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="16" font-weight="540">找不到指定单元</text>
+<rect x="0" y="0" width="960" height="348" rx="0" fill="#092f34"/>
+<text x="26" y="35" font-size="18" fill="#8ae9ce" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">&gt;</text>
+<text x="55" y="35" font-size="18" fill="#ffffff" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">导出目标单元</text>
+<text x="929" y="35" font-size="16" fill="#8ae9ce" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="end">exit 0</text>
+<text x="28" y="66" font-size="17" fill="#d4e4de" font-weight="500" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">$ notebookcellreceipt examples/demo.ipynb --cell-id demo --out exported --summary</text>
+<text x="47" y="100" font-size="19" fill="#8ae9ce" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">exported code cells 1</text>
+<line x1="27" y1="120" x2="929" y2="120" stroke="#325358" stroke-width="1"/>
+<text x="26" y="144" font-size="18" fill="#8ae9ce" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">&gt;</text>
+<text x="55" y="144" font-size="18" fill="#ffffff" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">检查回执</text>
+<text x="929" y="144" font-size="16" fill="#8ae9ce" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="end">exit 0</text>
+<text x="28" y="175" font-size="17" fill="#d4e4de" font-weight="500" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">$ notebookcellreceipt examples/demo.ipynb --verify exported --summary</text>
+<text x="47" y="209" font-size="19" fill="#8ae9ce" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">PASS  cells=1  notebook_changed=False  issues=0</text>
+<line x1="27" y1="229" x2="929" y2="229" stroke="#325358" stroke-width="1"/>
+<text x="26" y="253" font-size="18" fill="#ffba9f" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">&gt;</text>
+<text x="55" y="253" font-size="18" fill="#ffffff" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">找不到指定单元</text>
+<text x="929" y="253" font-size="16" fill="#ffba9f" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="end">exit 2</text>
+<text x="28" y="284" font-size="17" fill="#d4e4de" font-weight="500" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">$ notebookcellreceipt examples/demo.ipynb --cell-id absent --out other</text>
+<text x="47" y="318" font-size="19" fill="#ffba9f" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">input error: unknown cell ID</text>
 </g>
 </svg>

@@ -1,36 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
-<title id="title">NotebookCellReceipt · Select code by ID and keep its original position</title>
-<desc id="desc">Known code cell / --cell-id demo / cell-0000.py / execution_count = 1 / Unknown ID / --cell-id absent / unknown cell ID / no output directory</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#67d6ce" stop-opacity=".11"/><stop offset="1" stop-color="#67d6ce" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="344" rx="18" fill="url(#a)" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="355" viewBox="0 0 960 355" role="img" aria-labelledby="title desc">
+<title id="title">Two source hashes in one manifest</title>
+<desc id="desc">Two source hashes in one manifest</desc>
+<defs>
+</defs>
 <g xml:space="preserve">
-<text x="34" y="46" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="25" font-weight="700">Select code by ID and keep its original position</text>
-<rect x="30" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="52" y="106" text-anchor="start" fill="#68e9c0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">Known code cell</text>
-<text x="52" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">--cell-id demo</text>
-<text x="52" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">cell-0000.py</text>
-<text x="52" y="293" text-anchor="start" fill="#68e9c0" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">execution_count = 1</text>
-<rect x="53" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="110.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">ID</text>
-<path d="M173 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="184" y="168" width="115" height="39" rx="7" fill="#68e9c0" stroke="none"/>
-<text x="241.5" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">source</text>
-<path d="M304 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="316" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="373.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">manifest</text>
-<rect x="491" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="513" y="106" text-anchor="start" fill="#ffae86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">Unknown ID</text>
-<text x="513" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">--cell-id absent</text>
-<text x="513" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">unknown cell ID</text>
-<text x="513" y="293" text-anchor="start" fill="#ffae86" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">no output directory</text>
-<rect x="514" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="571.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">ID</text>
-<path d="M634 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="645" y="168" width="115" height="39" rx="7" fill="#ffae86" stroke="none"/>
-<text x="702.5" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">source</text>
-<path d="M765 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="777" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="834.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">manifest</text>
+<rect x="0" y="0" width="960" height="355" rx="0" fill="#ffffff"/>
+<text x="28" y="46" font-size="28" fill="#15373b" font-weight="550" font-family="Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC','Microsoft YaHei',serif" text-anchor="start">One cell, two checks</text>
+<text x="928" y="45" font-size="17" fill="#056f6b" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="end">manifest.json</text>
+<text x="28" y="95" font-size="17" fill="#456563" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Cell ID</text>
+<text x="28" y="139" font-size="32" fill="#15373b" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">demo</text>
+<text x="28" y="173" font-size="17" fill="#056f6b" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Select by ID</text>
+<line x1="308" y1="79" x2="308" y2="174" stroke="#c5d7d2" stroke-width="1"/>
+<text x="338" y="95" font-size="17" fill="#456563" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Original position</text>
+<text x="338" y="139" font-size="32" fill="#15373b" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">0</text>
+<text x="338" y="173" font-size="17" fill="#056f6b" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Zero-based ordinal</text>
+<line x1="618" y1="79" x2="618" y2="174" stroke="#c5d7d2" stroke-width="1"/>
+<text x="648" y="95" font-size="17" fill="#456563" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Execution count</text>
+<text x="648" y="139" font-size="32" fill="#15373b" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">1</text>
+<text x="648" y="173" font-size="17" fill="#056f6b" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Recorded in the notebook</text>
+<rect x="25" y="203" width="907" height="127" rx="8" fill="#faf9f4"/>
+<text x="45" y="248" font-size="18" fill="#456563" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Entire notebook</text>
+<text x="264" y="248" font-size="19" fill="#15373b" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">demo.ipynb</text>
+<text x="502" y="248" font-size="18" fill="#056f6b" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">SHA-256   e6bef1fa59ca…c4990f</text>
+<text x="45" y="297" font-size="18" fill="#456563" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">Exported script</text>
+<text x="264" y="297" font-size="19" fill="#15373b" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">cell-0000.py</text>
+<text x="502" y="297" font-size="18" fill="#056f6b" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">SHA-256   a3e6b763dbbb…f63610</text>
 </g>
 </svg>

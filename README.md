@@ -12,6 +12,20 @@
 
 [Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
+**One minute with `nbformat` installed** · Hand off the `demo` cell from [this notebook](examples/demo.ipynb), then check the script against the saved receipt and current notebook.
+
+```bash
+python notebookcellreceipt.py examples/demo.ipynb --cell-id demo --out handoff --summary
+python notebookcellreceipt.py examples/demo.ipynb --verify handoff --summary
+```
+
+```text
+exported code cells 1
+PASS  cells=1  notebook_changed=False  issues=0
+```
+
+Verification is read-only and never executes a cell. Keep the manifest from a trusted source. A changed notebook can fail even if the exported cell is identical.
+
 ## Why NotebookCellReceipt?
 
 The example notebook has a code cell named `demo`. Export it and you get `cell-0000.py` plus a manifest linking those bytes to the original notebook, cell ID and execution count.
@@ -62,6 +76,12 @@ After installation, add this step to your workflow.
   run: python -m notebookcellreceipt examples/demo.ipynb --cell-id demo --out source
 ```
 
+### Interpret drift
+
+Call `verify("examples/demo.ipynb", "handoff")` from `notebookcellreceipt`. The raw notebook hash includes outputs, metadata and formatting. A change anywhere sets `notebook_changed`. The separate `issues` list groups reasons by recorded ID, distinguishing a moved cell, edited source, changed execution count, a missing or non-code cell, and a missing or edited script.
+
+Only recorded scripts are checked. The verifier requires canonical ordinal filenames and rejects duplicate IDs or out-of-order records. It cannot establish authorship or tell whether an unlisted file belongs to the handoff.
+
 ## Data contract
 
 | Field | Contract |
@@ -92,16 +112,18 @@ After installation, add this step to your workflow.
 | Argument | Behavior |
 |---|---|
 | `notebook` | Source notebook path. |
-| `--cell-id ID` | Required, repeat once per selected cell. |
+| `--cell-id ID` | Repeat once per selected cell when exporting. |
+| `--verify DIR` | Check a prior export. Omit `--cell-id` and `--out`. |
 | `--out DIR` | Destination must be new. |
 | `--summary` | Print a short count. |
-| `--json` | Print the manifest. This is the default. |
+| `--json` | Print the manifest or verification report. This is the default. |
 | `--version` | Show the release version. |
 | `-h, --help` | List options and usage. |
 
 | Exit | Meaning |
 |---|---|
-| `0` | Source and manifest written. |
+| `0` | Export or verification succeeded. |
+| `1` | Notebook or recorded export changed. |
 | `2` | Invalid notebook, selection or destination. |
 
 ## Scope and limits

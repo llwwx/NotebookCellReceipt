@@ -12,6 +12,20 @@
 
 [快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
 
+**一分钟复核，需安装 `nbformat`** · 导出[示例笔记本](examples/demo.ipynb)里的 `demo` 单元，再对照清单和当前笔记本检查交付脚本。
+
+```bash
+python notebookcellreceipt.py examples/demo.ipynb --cell-id demo --out handoff --summary
+python notebookcellreceipt.py examples/demo.ipynb --verify handoff --summary
+```
+
+```text
+exported code cells 1
+PASS  cells=1  notebook_changed=False  issues=0
+```
+
+验证为只读操作，不执行单元。请保留可信来源的清单。即使导出的源码相同，笔记本其他部分发生变化也会使核验失败。
+
 ## 为什么使用 NotebookCellReceipt
 
 示例笔记本有一个 ID 为 `demo` 的代码单元。导出后得到 `cell-0000.py` 和一份清单，记录源码字节与原笔记本、单元 ID、执行次数的对应关系。
@@ -62,6 +76,12 @@ with TemporaryDirectory() as tmp:
   run: python -m notebookcellreceipt examples/demo.ipynb --cell-id demo --out source
 ```
 
+### 判断哪里发生了变化
+
+从 `notebookcellreceipt` 导入并调用 `verify("examples/demo.ipynb", "handoff")`。笔记本摘要覆盖原始字节，包括输出、元数据和格式。任何变化都会标记 `notebook_changed`。`issues` 按记录的 ID 分组，区分单元移动、源码更改、执行计数变化、单元缺失或变为非代码单元，以及脚本缺失或被改动。
+
+仅核验清单内的脚本。文件名必须符合原序号，重复 ID 或乱序记录会被拒绝。工具无法证明作者身份或判断未列出的文件是否属于交付内容。
+
 ## 输入与输出
 
 | 字段 | 约束与含义 |
@@ -92,16 +112,18 @@ with TemporaryDirectory() as tmp:
 | 参数 | 作用 |
 |---|---|
 | `notebook` | 源笔记本路径。 |
-| `--cell-id ID` | 必选，每个目标单元指定一次。 |
+| `--cell-id ID` | 导出时每个目标单元指定一次。 |
+| `--verify DIR` | 复核已有导出目录，省略 `--cell-id` 和 `--out`。 |
 | `--out DIR` | 目标目录不得已存在。 |
 | `--summary` | 输出简要计数。 |
-| `--json` | 打印清单，默认为该格式。 |
+| `--json` | 打印清单或核验报告，默认为该格式。 |
 | `--version` | 显示版本号。 |
 | `-h, --help` | 查看参数和用法。 |
 
 | 退出码 | 含义 |
 |---|---|
-| `0` | 源码与清单已写入。 |
+| `0` | 导出成功或复核通过。 |
+| `1` | 笔记本或清单内的交付文件发生变化。 |
 | `2` | 笔记本、选择或输出目录无效。 |
 
 ## 适用范围与限制
